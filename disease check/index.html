@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>AI Symptom Checker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">⧉</div>
+        <div class="brand-text">
+          <h1>AI Symptom</h1>
+          <p>Checker</p>
+        </div>
+      </div>
+
+      <div class="user-card">
+        <div class="avatar">JD</div>
+        <div>
+          <h3>John Doe</h3>
+          <p>New York, USA</p>
+        </div>
+      </div>
+
+      <nav class="menu">
+        <button class="menu-item active" data-target="symptom-page">
+          🔍 Symptom Checker
+        </button>
+        <button class="menu-item" data-target="hospitals-page">
+          📍 Nearby Hospitals
+        </button>
+        <button class="menu-item" data-target="history-page">
+          🕒 Check History
+        </button>
+        <button class="menu-item" data-target="medications-page">
+          💊 Medications
+        </button>
+        <button class="menu-item" data-target="appointments-page">
+          📅 Appointments
+        </button>
+        <button class="menu-item" data-target="reports-page">
+          📄 Health Reports
+        </button>
+        <button class="menu-item danger" data-target="emergency-page">
+          ❗ Emergency
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button class="settings-btn">⚙ Settings</button>
+      </div>
+    </aside>
+
+    <!-- Main -->
+    <main class="main">
+      <!-- Top search -->
+      <header class="top-bar">
+        <input
+          type="text"
+          id="globalSearch"
+          class="search-input"
+          placeholder="Search symptoms (e.g., fever, headache, cough)"
+        />
+      </header>
+
+      <!-- Pages -->
+      <section id="symptom-page" class="page active">
+        <h2>Select Your Symptoms:</h2>
+        <p class="muted">Click on symptoms to add or remove them.</p>
+
+        <div id="symptomList" class="chips"></div>
+
+        <div class="counter-row">
+          <span id="symptomCount">0</span> symptoms selected
+        </div>
+
+        <div class="actions">
+          <button id="analyzeBtn" class="primary-btn">
+            ⚡ Analyze Symptoms
+          </button>
+          <button id="emergencyBtn" class="danger-btn">
+            🚨 Emergency Check
+          </button>
+        </div>
+
+        <div id="analysisResult" class="card"></div>
+      </section>
+
+      <section id="hospitals-page" class="page">
+        <h2>Nearby Hospitals</h2>
+        <p class="muted">Based on your current or selected location.</p>
+        <button id="detectLocationBtn" class="primary-btn small">
+          📍 Use My Location
+        </button>
+        <div id="hospitalList" class="list"></div>
+      </section>
+
+      <section id="history-page" class="page">
+        <h2>Check History</h2>
+        <p class="muted">Previous symptom analyses and emergency checks.</p>
+        <button id="clearHistoryBtn" class="danger-btn small">
+          🗑 Clear History
+        </button>
+        <div id="historyList" class="list"></div>
+      </section>
+
+      <section id="medications-page" class="page">
+        <h2>Medications</h2>
+        <p class="muted">Simple demo list for now.</p>
+        <div id="medicationsList" class="list"></div>
+      </section>
+
+      <section id="appointments-page" class="page">
+        <h2>Appointments</h2>
+        <p class="muted">Upcoming demo appointments.</p>
+        <div id="appointmentsList" class="list"></div>
+      </section>
+
+      <section id="reports-page" class="page">
+        <h2>Health Reports</h2>
+        <p class="muted">Sample health reports.</p>
+        <div id="reportsList" class="list"></div>
+      </section>
+
+      <section id="emergency-page" class="page">
+        <h2>Emergency</h2>
+        <p class="muted">
+          If this is a real emergency, contact your local emergency number
+          immediately.
+        </p>
+        <div class="card danger-card">
+          <h3>🚨 Emergency Instructions</h3>
+          <ul>
+            <li>Call your local emergency number at once.</li>
+            <li>Do not rely only on online tools in critical situations.</li>
+          </ul>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
